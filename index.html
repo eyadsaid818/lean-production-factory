@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Lean Production: Features &amp; Methods · IB Business Management 5.3</title>
+  <meta name="description" content="An interactive 3D factory for IB Business Management HL Unit 5.3: features of lean production (less waste, greater efficiency) and methods (Kaizen, just-in-time).">
+  <meta name="theme-color" content="#0b0f16">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22%231d3557%22/%3E%3Cpath d=%22M6 24V13l6 4v-4l6 4v-4l8 5v6z%22 fill=%22%23ffc629%22/%3E%3C/svg%3E">
+  <link rel="preload" href="fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="is-loading">
+  <!-- 3D scene (exterior and factory are both drawn here) -->
+  <canvas id="scene" aria-label="3D factory scene"></canvas>
+
+  <!-- HTML labels pinned to 3D objects -->
+  <div id="labels" aria-hidden="true"></div>
+
+  <!-- Hover tooltip -->
+  <div id="tip" class="tip" aria-hidden="true"></div>
+
+  <!-- Loading -->
+  <div id="loader" class="loader" role="status">
+    <div class="loader-mark" aria-hidden="true"></div>
+    <p>Building the factory…</p>
+  </div>
+
+  <!-- FRONT PAGE ------------------------------------------------------------>
+  <section id="front" class="front" data-solid>
+    <p class="eyebrow">IB Business Management · Unit 5.3 · HL</p>
+    <h1>Lean<br><em>Production</em></h1>
+    <p class="front-sub">Features &amp; Methods</p>
+    <p class="front-lede" id="frontLede"></p>
+    <ul class="front-map">
+      <li><span class="dot amber"></span>Feature 1: Less waste <small>DOWNTIME</small></li>
+      <li><span class="dot cyan"></span>Feature 2: Greater efficiency</li>
+      <li><span class="dot violet"></span>Methods: Kaizen &amp; just-in-time</li>
+    </ul>
+    <button id="enterBtn" class="btn primary big" type="button">Enter the business <span aria-hidden="true">&rarr;</span></button>
+    <p class="front-hint">or click the building</p>
+  </section>
+  <div id="frontPrompt" class="front-prompt" aria-hidden="true"><span class="pulse"></span>Click to enter the business</div>
+
+  <!-- FACTORY HUD ----------------------------------------------------------->
+  <header id="brand" class="brand hud">
+    <span class="brand-mark" aria-hidden="true"></span>
+    <div>
+      <div class="brand-title">Lean Co. Factory</div>
+      <div class="brand-sub">Lean production · Unit 5.3 HL</div>
+    </div>
+  </header>
+
+  <div id="progress" class="progress hud" data-solid>
+    <div class="counter" id="wasteCounter">
+      <span class="counter-label">Wastes found</span>
+      <span class="counter-num"><b id="wasteNum">0</b>/8</span>
+    </div>
+    <div class="pips" id="wastePips" aria-hidden="true"></div>
+    <div class="sub-counters" id="subCounters"></div>
+  </div>
+
+  <nav id="nav" class="nav hud" aria-label="Factory areas" data-solid>
+    <button type="button" data-station="floor"><span class="nav-ico">⌂</span><span>Factory floor</span></button>
+    <button type="button" data-station="waste"><span class="nav-ico amber">●</span><span>Waste belt</span></button>
+    <button type="button" data-station="efficiency"><span class="nav-ico cyan">●</span><span>Efficiency belt</span></button>
+    <button type="button" data-station="balcony"><span class="nav-ico violet">●</span><span>Managers' balcony</span></button>
+    <span class="nav-sep" aria-hidden="true"></span>
+    <button type="button" id="termsBtn" class="ghost"><span class="nav-ico">≡</span><span>Key terms</span></button>
+    <button type="button" id="soundBtn" class="ghost icon" aria-label="Sound on" title="Sound on/off">🔊</button>
+    <button type="button" id="exitBtn" class="ghost icon" aria-label="Exit to the front page" title="Exit the factory">⏏</button>
+  </nav>
+
+  <div id="hint" class="hint hud" role="status" aria-live="polite"></div>
+
+  <!-- INFO PANEL ------------------------------------------------------------>
+  <aside id="panel" class="panel" role="dialog" aria-modal="false" aria-labelledby="panelTitle" data-solid hidden>
+    <button id="panelClose" class="panel-close" type="button" aria-label="Close panel">&times;</button>
+    <div class="panel-scroll">
+      <p class="eyebrow" id="panelEyebrow"></p>
+      <h2 id="panelTitle"></h2>
+      <div id="panelBody" class="panel-body"></div>
+    </div>
+    <div class="panel-foot" id="panelFoot"></div>
+  </aside>
+
+  <!-- transition fade + toast -->
+  <div id="fade" class="fade"></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- cursor bubble overlay (pointer-events: none) -->
+  <canvas id="bubble" aria-hidden="true"></canvas>
+
+  <script src="lib/three.min.js"></script>
+  <script src="lib/RoomEnvironment.js"></script>
+  <script src="lib/RoundedBoxGeometry.js"></script>
+  <script src="js/content.js"></script>
+  <script src="js/kit.js"></script>
+  <script src="js/props.js"></script>
+  <script src="js/exterior.js"></script>
+  <script src="js/factory.js"></script>
+  <script src="js/factory-stage2.js"></script>
+  <script src="js/sound.js"></script>
+  <script src="js/bubble.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
